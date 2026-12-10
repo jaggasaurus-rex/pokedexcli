@@ -1,3 +1,5 @@
 package main
 
-cleanInput(text string) []string
+func cleanInput(text string) []string {
+	return []string{}
+}
