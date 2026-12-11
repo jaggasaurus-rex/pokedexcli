@@ -15,6 +15,10 @@ func TestCleanInput(t *testing.T) {
 			input: "My bad dude",
 			expected: []string{"my","bad","dude"},
 		},
+		{
+			input: "What IN THE actual FuCk",
+			expected: []string{"what","in","the","actual","fuck"},
+		},
 	}
 	for _, c := range cases {
 		actual := cleanInput(c.input)
@@ -27,7 +31,7 @@ func TestCleanInput(t *testing.T) {
 			word := actual[i]
 			expectedWord := c.expected[i]
 			if word != expectedWord {
-				t.Errorf("Expected %s, got %s", word, expectedWord)
+				t.Errorf("Expected %s, got %s", expectedWord, word)
 			}
 		}
 	}
