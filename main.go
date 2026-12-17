@@ -1,5 +1,8 @@
 package main
 
 func main() {
-	startRepl()
+	cfg := &serverConfig{
+		appCommands: getCommands(),
+	}
+	startRepl(cfg)
 }
