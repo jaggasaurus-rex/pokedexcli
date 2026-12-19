@@ -15,10 +15,15 @@ func commandMap(cfg *serverConfig) error {
 		Timeout: time.Second * 10,
 	}
 
-	type pokeMap struct{
-		name string
-		url string
-	}
+	type pokeMap struct {
+	Count    int    `json:"count"`
+	Next     string `json:"next"`
+	Previous any    `json:"previous"`
+	Results  []struct {
+		Name string `json:"name"`
+		URL  string `json:"url"`
+	} `json:"results"`
+}
 
 	req, _ := http.NewRequest("GET", url, nil)
 
@@ -27,13 +32,15 @@ func commandMap(cfg *serverConfig) error {
 
 	data, _ := io.ReadAll(resp.Body)
 
-	var pokeMaps []pokeMap
+	var pokeMaps pokeMap
 
 	if err := json.Unmarshal(data, &pokeMaps); err != nil {
-		fmt.Println("error unmarshalling")
+		fmt.Printf("error unmarshalling: %s", err)
 	}
 
-	fmt.Println(pokeMaps)
+	for _, area := range pokeMaps.Results {
+		fmt.Println(area.Name)
+	}
 
 	return nil
 }
