@@ -11,14 +11,18 @@ import(
 func commandMap(cfg *serverConfig) error {
 	url := "https://pokeapi.co/api/v2/location-area/"
 
+	if cfg.next != nil {
+		url = *cfg.next
+	}
+
 	client := &http.Client{
 		Timeout: time.Second * 10,
 	}
 
 	type pokeMap struct {
 	Count    int    `json:"count"`
-	Next     string `json:"next"`
-	Previous any    `json:"previous"`
+	Next     *string `json:"next"`
+	Previous *string `json:"previous"`
 	Results  []struct {
 		Name string `json:"name"`
 		URL  string `json:"url"`
@@ -36,8 +40,12 @@ func commandMap(cfg *serverConfig) error {
 
 	if err := json.Unmarshal(data, &pokeMaps); err != nil {
 		fmt.Printf("error unmarshalling: %s", err)
+		return err
 	}
 
+	cfg.next = pokeMaps.Next
+	cfg.previous = pokeMaps.Previous
+	
 	for _, area := range pokeMaps.Results {
 		fmt.Println(area.Name)
 	}

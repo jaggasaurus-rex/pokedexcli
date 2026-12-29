@@ -69,4 +69,6 @@ type cliCommand struct {
 
 type serverConfig struct{
 	appCommands map[string]cliCommand
+	next *string
+	previous *string
 }
