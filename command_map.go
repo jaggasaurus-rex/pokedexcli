@@ -6,6 +6,7 @@ import(
 	"net/http"
 	"time"
 	"io"
+	"pokedexcli/internal/pokeapi"
 )
 
 func commandMap(cfg *serverConfig) error {
@@ -15,28 +16,30 @@ func commandMap(cfg *serverConfig) error {
 		url = *cfg.next
 	}
 
+	
+
 	client := &http.Client{
 		Timeout: time.Second * 10,
 	}
 
-	type pokeMap struct {
-	Count    int    `json:"count"`
-	Next     *string `json:"next"`
-	Previous *string `json:"previous"`
-	Results  []struct {
-		Name string `json:"name"`
-		URL  string `json:"url"`
-	} `json:"results"`
-}
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return err
+	}
 
-	req, _ := http.NewRequest("GET", url, nil)
+	resp, err := client.Do(req)
+	if err != nil {
+		return err
+	}
 
-	resp, _ := client.Do(req)
 	defer resp.Body.Close()
 
-	data, _ := io.ReadAll(resp.Body)
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return err
+	}
 
-	var pokeMaps pokeMap
+	var pokeMaps pokeapi.PokeMap
 
 	if err := json.Unmarshal(data, &pokeMaps); err != nil {
 		fmt.Printf("error unmarshalling: %s", err)
