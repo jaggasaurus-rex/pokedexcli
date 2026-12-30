@@ -8,36 +8,31 @@ import(
 	"io"
 )
 
-func Fetch(url string) error {
+func FetchMaps(url string) (PokeMap, error) {
 	client := NewClient(time.Second * 10)
 
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
-		return err
+		return PokeMap{}, err
 	}
 
 	resp, err := client.httpClient.Do(req)
 	if err != nil {
-		return err
+		return PokeMap{}, err
 	}
 
 	defer resp.Body.Close()
 
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return err
+		return PokeMap{}, err
 	}
 
 	var pokeMaps PokeMap
 
 	if err := json.Unmarshal(data, &pokeMaps); err != nil {
-		fmt.Printf("error unmarshalling: %s", err)
-		return err
-	}
-	
-	for _, area := range pokeMaps.Results {
-		fmt.Println(area.Name)
+		return PokeMap{}, err
 	}
 
-	return nil
+	return pokeMaps, nil
 }

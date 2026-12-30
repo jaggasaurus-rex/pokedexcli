@@ -24,6 +24,11 @@ func getCommands() map[string]cliCommand {
 			description: "Display the next 20 locations",
 			callback:    commandMap,
 		},
+		"mapb": {
+			name:        "mapb",
+			description: "Display the next 20 locations",
+			callback:    commandMapb,
+		},
 	}
 }
 

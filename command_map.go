@@ -2,10 +2,6 @@ package main
 
 import(
 	"fmt"
-	"encoding/json"
-	"net/http"
-	"time"
-	"io"
 	"pokedexcli/internal/pokeapi"
 )
 
@@ -16,33 +12,33 @@ func commandMap(cfg *serverConfig) error {
 		url = *cfg.next
 	}
 
+    pokeMaps, err := pokeapi.FetchMaps(url)
+	if err != nil {
+		return err
+	}
+
+	cfg.next = pokeMaps.Next
+	cfg.previous = pokeMaps.Previous
 	
-
-	client := &http.Client{
-		Timeout: time.Second * 10,
+	for _, area := range pokeMaps.Results {
+		fmt.Println(area.Name)
 	}
 
-	req, err := http.NewRequest("GET", url, nil)
+	return nil
+}
+
+func commandMapb(cfg *serverConfig) error {
+	url := ""
+
+	if cfg.previous != nil {
+		url = *cfg.previous
+	} else {
+		fmt.Println("you're on the first page")
+		return nil
+	}
+
+    pokeMaps, err := pokeapi.FetchMaps(url)
 	if err != nil {
-		return err
-	}
-
-	resp, err := client.Do(req)
-	if err != nil {
-		return err
-	}
-
-	defer resp.Body.Close()
-
-	data, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return err
-	}
-
-	var pokeMaps pokeapi.PokeMap
-
-	if err := json.Unmarshal(data, &pokeMaps); err != nil {
-		fmt.Printf("error unmarshalling: %s", err)
 		return err
 	}
 
