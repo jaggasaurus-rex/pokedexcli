@@ -1,18 +1,18 @@
 package main
 
-import(
+import (
 	"fmt"
 	"pokedexcli/internal/pokeapi"
 )
 
 func commandMap(cfg *serverConfig) error {
-	url := "https://pokeapi.co/api/v2/location-area/"
+	url := pokeapi.PokemapsURL
 
 	if cfg.next != nil {
 		url = *cfg.next
 	}
 
-    pokeMaps, err := pokeapi.FetchMaps(url)
+    pokeMaps, err := cfg.pokeClient.FetchMaps(url)
 	if err != nil {
 		return err
 	}
@@ -28,7 +28,7 @@ func commandMap(cfg *serverConfig) error {
 }
 
 func commandMapb(cfg *serverConfig) error {
-	url := ""
+	url := pokeapi.PokemapsURL
 
 	if cfg.previous != nil {
 		url = *cfg.previous
@@ -37,7 +37,7 @@ func commandMapb(cfg *serverConfig) error {
 		return nil
 	}
 
-    pokeMaps, err := pokeapi.FetchMaps(url)
+    pokeMaps, err := cfg.pokeClient.FetchMaps(url)
 	if err != nil {
 		return err
 	}

@@ -1,22 +1,18 @@
 package pokeapi
 
-import(
-	"fmt"
+import (
 	"encoding/json"
 	"net/http"
-	"time"
 	"io"
 )
 
-func FetchMaps(url string) (PokeMap, error) {
-	client := NewClient(time.Second * 10)
-
+func (c *Client) FetchMaps(url string) (PokeMap, error) {
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return PokeMap{}, err
 	}
 
-	resp, err := client.httpClient.Do(req)
+	resp, err := c.httpClient.Do(req)
 	if err != nil {
 		return PokeMap{}, err
 	}

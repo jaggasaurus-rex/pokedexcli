@@ -5,6 +5,7 @@ import (
 	"bufio"
 	"os"
 	"fmt"
+	"pokedexcli/internal/pokeapi"
 )
 
 func getCommands() map[string]cliCommand {
@@ -76,4 +77,5 @@ type serverConfig struct{
 	appCommands map[string]cliCommand
 	next *string
 	previous *string
+	pokeClient pokeapi.Client
 }
